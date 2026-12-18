@@ -1,0 +1,247 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,xcolor,graphicx}
+\definecolor{accent}{HTML}{115A60}
+\usepackage[colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=accent]{hyperref}
+\hypersetup{pdftitle={Greedy bi-Lipschitz extension on balls and spheres},pdfauthor={Letian Cheng}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\sect}[1]{\par\noindent{\large\bfseries\color{accent}#1}\par\medskip}
+\newcommand{\subh}[1]{\par\medskip\noindent{\bfseries\color{accent}#1.}\enspace}
+\setlength{\parskip}{2.4pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\ifdefined\decorated\pagestyle{empty}\fi
+\begin{document}
+\fontsize{11.7}{15.2}\selectfont
+\begin{center}
+{\LARGE\bfseries Greedy bi-Lipschitz extension\\[4pt] on balls and spheres\par}
+\medskip
+{\large Letian Cheng\par}
+\smallskip
+{\small Scottish Book Problem 165\quad $\cdot$\quad Research draft\quad $\cdot$\quad 18 December 2026}
+\end{center}
+
+\noindent\textbf{Abstract.}
+A greedy extension of a finite injection chooses each new image to minimise
+the sum of the forward and inverse Lipschitz constants. On every closed
+Euclidean ball and every round sphere of positive dimension, this sum
+can grow at least as fast as $n^{1/\max\{2,d-1\}}$ after $n$ points.
+The initial three pairs extend to a bi-Lipschitz homeomorphism. On the
+ball, the very same input sequence also admits a greedy extension with
+constant cost.
+
+\subh{The question}
+In Problem 165 of the Scottish Book, Ulam \cite[p.~47]{U} asks whether
+the cost stays bounded and allows ties to be resolved arbitrarily. Let $(X,\rho)$ be the closed unit ball $B^d$ with
+Euclidean distance, or the unit sphere $S^d\subset\R^{d+1}$ with chordal or
+geodesic distance. Write $D$ for the points of $X$ with rational ambient
+coordinates. For an injection $p_i\mapsto q_i$ on $n$ distinct points put
+\[
+ L_n=\max_{i<j\le n}\frac{\rho(q_i,q_j)}{\rho(p_i,p_j)},\qquad
+ K_n=\max_{i<j\le n}\frac{\rho(p_i,p_j)}{\rho(q_i,q_j)},\qquad
+ C_n=L_n+K_n .
+\]
+Indices start at one. Once the initial pairs have been specified, each
+$q_{n+1}\in X$ must minimise $C_{n+1}$ for the given $p_{n+1}$.
+A minimum exists by compactness, since the cost tends to infinity at
+each used image. Images need not be rational.
+
+\begin{theorem}\label{main}
+For every $d\ge1$ and each of the three metrics above, there are three prescribed initial pairs
+extending to a bi-Lipschitz self-homeomorphism of $X$, an enumeration
+of $D$ beginning with their inputs and having no repetitions, and a sequence of
+minimising choices such that
+\[
+        C_n\ \ge\ c_d\,n^{1/\max\{2,d-1\}}\qquad(n\ge3)
+\]
+for some $c_d>0$. On $B^d$, other minimising choices for exactly these
+initial pairs and this enumeration give $C_n=C_3$ for every $n\ge3$.
+\end{theorem}
+
+\noindent The interval obstruction in \cite{CB,FF} starts from data that
+admit no bi-Lipschitz extension to the interval. The final remark of
+\cite{CB} also mentions a separate chordal construction without giving
+its details. The data file in \cite{FF} lists dimensions at least two as
+unresolved for the closed ball. Our argument treats every dimension
+directly and locates the obstruction in the later greedy choices.
+
+\subh{The idea}
+In a small coordinate patch, keep a fine grid on a cube boundary fixed.
+Move a point from outside the cube to the centre while fixing a second
+exterior point. These steps can all be cost minimisers. Filling in the
+short segment between the two exterior points now forces either a long
+jump in the image or a close approach to a grid point. Repeating this
+construction while exhausting $D$ is the role of Lemmas \ref{refresh}
+and \ref{block}.
+
+\newpage
+\sect{1. Keeping room for new choices}
+Write $L,K$ for the current constants. Both are nondecreasing. A new
+pair $(x,y)$ is a minimising choice whenever, for every old pair $(p,q)$,
+\begin{equation}\label{strict}
+ \frac1K<\frac{\rho(y,q)}{\rho(x,p)}<L .
+\end{equation}
+Indeed, neither constant changes. We call an old pair $(a,b)$ \emph{free}
+if it satisfies \eqref{strict} relative to all other pairs, with $x=a$,
+$y=b$, and both $a,b$ interior in the ball case. We always have $L,K>6$
+in the construction.
+
+\begin{lemma}\label{refresh}
+Given a free pair, one can insert any one unused rational input with any
+minimising image, then obtain a free pair using at most one more greedy
+step. Also, whenever a free pair exists, there are nonempty open sets $U,V$
+avoiding all old inputs and images respectively, such that every pair in
+$U\times V$ satisfies \eqref{strict}. On a ball these sets can be taken in
+the interior.
+\end{lemma}
+\begin{proof}
+After inserting $(p_*,q_*)$, all comparisons at $(a,b)$ except possibly
+this new one are strict. Move $a,b$ through equal small positive distances
+to $x,y$. If the new ratio equals $L$, increase the distance to $p_*$
+and decrease the distance to $q_*$. If it equals $1/K$, do the reverse.
+The distance to be increased is the smaller of the two, so on a sphere
+the relevant points are not antipodal. A shorter distance can always
+be obtained by moving towards the other point, even at an antipode.
+On the ball use straight lines and the interior condition. On the sphere
+use great circles, for which equal small angles give equal chord lengths.
+If the comparison was strict, any directions will do.
+
+The ratio relative to $(a,b)$ itself is one. All inequalities are now
+strict and persist on an open product neighbourhood. Choose $x$ rational
+there by density, with any $y$ in the second neighbourhood. This new pair
+is free. The same argument without the insertion proves the last assertion.
+\end{proof}
+
+\subh{Local coordinates}
+Use translations on the ball and rotated stereographic coordinates on the
+sphere. For a rational centre $a$ on the sphere take
+\[
+ \phi_a(u)=R_a\frac{(2u,1-|u|^2)}{1+|u|^2},\qquad R_a e_{d+1}=a ,
+\]
+where $R_a$ is the rational orthogonal reflection with normal $e_{d+1}-a$,
+or the identity for $a=e_{d+1}$. This also proves the required density.
+For $|u|,|v|\le1$ in either chart,
+\begin{equation}\label{chart}
+ |u-v|\le\rho(\phi_a(u),\phi_a(v))\le2|u-v|.
+\end{equation}
+The chord length is $2|u-v|/\sqrt{(1+|u|^2)(1+|v|^2)}$. For the geodesic
+upper bound the image of the segment has speed at most twice the original
+speed. Every point of $X$ within distance $<1$ of the centre has coordinates
+of norm $<1$. For translations we use only coordinates staying in the ball.
+\newpage
+\sect{2. A finite configuration that forces an increase}
+\begin{lemma}\label{block}
+Suppose a free pair exists and $L,K>6$. Given $B\ge 2$ with $L+K\le B$,
+one can reach cost $>B$ and retain a free pair in $O_d(B^{d-1}+B^2)$ greedy steps, using distinct new rational inputs.
+\end{lemma}
+\begin{proof}
+Choose $U,V$ from Lemma \ref{refresh} and rational centres $a\in U$,
+$b\in V$. Write $P(x)=\phi_a(\delta x)$ and $Q(y)=\phi_b(\delta y)$.
+Choose $\delta>0$ rational so small that all points with coordinate
+norm at most $\max\{3,\sqrt d\}$ in these scaled charts lie in $U,V$
+respectively, with $\delta\max\{3,\sqrt d\}<1$. Require also $2B\delta<1$ and
+that the closed $2B\delta$-ball about $b$ in $X$ lie in $V$.
+
+Put $e=e_1$, $M=\lceil16B\sqrt d\rceil$ and $J=\lceil16B^2\rceil$.
+On the boundary of $[-1,1]^d$ take the grid $G$ of step $2/M$ on each
+face. Every boundary point is within $\sqrt d/M$ of $G$. First insert
+\[
+       P(z)\mapsto Q(z)\quad(z\in G\cup\{3e\}),\qquad
+       P(2e)\mapsto Q(0).
+\]
+These choices leave both constants unchanged. Indeed for $z\in G$,
+$|z|\le |z-2e|\le3|z|$, and $|3e|/|3e-2e|=3$. All ratios between new
+pairs therefore lie in $[1/6,6]$ by \eqref{chart}. All comparisons to
+old pairs are strict by construction. All inputs are rational, since the chart centres,
+the scale and the grid and path parameters are rational.
+
+\begin{center}
+\includegraphics[width=.97\linewidth]{crossing.pdf}
+\end{center}
+
+Now insert $P(x_j)$ for $x_j=(2+j/J)e$, $1\le j<J$, using any minimisers.
+Stop at the first cost $>B$. If this never happens, all images, including
+the two endpoints, lie within $2B\delta$ of $b$ by comparison with $P(2e)$.
+Write them as $Q(y_j)$ with $|\delta y_j|<1$. Then
+\[
+  y_0=0,\qquad y_J=3e,\qquad |y_j-y_{j-1}|\le2B/J .
+\]
+A segment of this polygonal path crosses the cube boundary. One endpoint
+$y_j$ is therefore within $2B/J+\sqrt d/M<1/(2B)$ of some $z\in G$.
+But $|x_j-z|\ge1$, so the corresponding input distance is at least $\delta$
+and the image distance is less than $\delta/B$, contradicting $K\le B$.
+
+\subh{Preserving the free pair}
+Until the first step exceeding $B$, every added pair belongs to $U\times V$.
+Indeed each intermediate image is within $2B\delta$ of $b$ as long as the
+current cost is at most $B$. Thus the original free pair remains free up to
+the step immediately before the increase. The image on the first step
+exceeding $B$ need not be in $V$. Apply Lemma \ref{refresh} to precisely
+this insertion, restoring a free pair in at most one further step.
+The grid uses at most $2d(M+1)^{d-1}$ points. Together with the path and
+the extra step this gives the claimed bound and completes the lemma.
+\end{proof}
+
+\newpage
+\sect{3. Completing the construction}
+\begin{proof}[Proof of Theorem \ref{main}]
+Take $\phi$ to be the identity chart on the ball, or the unrotated
+stereographic chart on the sphere. Fix $R=1/2$ and $r=R/128$. In chart
+coordinates the three prescribed pairs are
+\[
+          0\mapsto0,\qquad re\mapsto(R-r)e,\qquad Re\mapsto Re .
+\]
+By \eqref{chart}, $L_3,K_3\ge127/2$. Add $-Re\mapsto-Re$ as the first
+greedy choice. Its ratios lie in $[1/4,4]$, so this pair is free.
+
+Fix a listing of $D$. For $j=1,2,\ldots$ put $B=2^j$. If the cost has
+not yet exceeded $B$, apply Lemma \ref{block}. Next insert the first
+unused member of the listing, choose any minimising image and use
+Lemma \ref{refresh}. Each stage ends with a free pair and cost $>2^j$.
+Every step is greedy, and after $j$ stages at least the first $j$ members
+of the listing have been used. This recursive choice defines one
+enumeration and one run.
+
+Put $s=\max\{2,d-1\}$. Through stage $j$ we have used $O_d(2^{js})$ points.
+During stage $j\ge2$ the cost exceeds $2^{j-1}$. This proves the claimed
+bound, after adjusting $c_d$ for the first few terms.
+
+Finally let $g$ interpolate $(0,0),(r,R-r),(R,R)$ linearly and agree with
+the identity beyond $R$. The radial map of radius $t$ to radius $g(t)$
+extends the three pairs in coordinates. Both $g$ and $g^{-1}$ have
+Lipschitz constant $127$. The same bound holds for their Euclidean radial
+maps by
+\[
+ |su-tv|^2=(s-t)^2+st|u-v|^2\quad (|u|=|v|=1,\ s,t\ge0).
+\]
+On the sphere the coordinate map is the identity outside a compact
+subchart, so it gives a bi-Lipschitz homeomorphism by \eqref{chart}
+and compactness. On the ball both constants already equal $127$ on the
+three pairs, so following this extension on the same enumeration is
+greedy throughout.
+\end{proof}
+
+\subh{Quantifiers}
+The enumeration can be fixed once the recursion is complete. A different
+run on the ball uses this same list, without repeating the recursion.
+The construction proves that arbitrary choices in a tie can destroy
+boundedness. It makes no assertion that every tie rule fails.
+
+\subh{Verification}
+The accompanying script checks finite distance estimates. The
+general proof is the argument above.
+
+\begingroup\footnotesize
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{U} S. M. Ulam, \href{https://www.osti.gov/servlets/purl/7218289\#page=53}{The Scottish Book}, LA-6832, Los Alamos Scientific Laboratory, 1977, Problem 165.
+\bibitem{CB} C. Chen and C. Bian (coordinators), \href{https://github.com/chuyangchen-math/mathematical-research-notes/blob/015f4577774ee6427dc34f1962a6797c6138df29/notes/problem-165/paper.tex}{A closed-ball counterexample to Ulam's greedy bi-Lipschitz problem 165}, online note, 2026.
+\bibitem{FF} Functor Foundation, \href{https://github.com/Functor-Foundation/scottish-book/blob/3b3f0b51282389a4199d029e2d7769605f7503fe/data/problems.json}{The Scottish Book, machine-checked}, release 1.0, entry 165, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

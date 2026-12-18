@@ -1,0 +1,17 @@
+repo,branch,sha,status (1 = no hits),hits,files
+1337isnot1337/solved-conjectures,main,efb850ac97d80e895b3fca0b049ac4c741463e55,1,0,
+1337isnot1337/solved-conjectures,research,76bca7db95957394e4172dfdea379dcdadd83864,1,0,
+acprk/openai-math-followups,main,884a363738c1c91d1232698e6c35091ac023c34c,1,0,
+alexlegeartis/MathNotSlop,main,e2bbe437d3b7b46fea997ce0022f329753b8a96d,1,0,
+ArtificialZeng/AI-Has-Taste,main,572809f57aca1ff5c9cfc781db1a0d71a574abfc,1,0,
+bonninr/awesome-ai-solved-math,main,ce5accf7c52af92300092e3d2aa9a567870b29aa,1,0,
+chuyangchen-math/mathematical-research-notes,main,015f4577774ee6427dc34f1962a6797c6138df29,0,9,.github/workflows/lean_action_ci.yml | PaperFormalization/Ulam 165/Main.lean | PaperFormalization/Ulam 165/README.md | PaperFormalization/Ulam 165/Ulam 165.lean | PaperFormalization/Ulam 165/lake-manifest.json | PaperFormalization/Ulam 165/lakefile.toml | notes/problem-165/FORMAL_VERIFICATION.md | notes/problem-165/Main.lean | notes/problem-165/paper.tex
+Destopirow/open-math-notes,main,9dcfa6a4a40d5e5af203d99c360f09d97647aa31,1,0,
+Functor-Foundation/scottish-book,main,3b3f0b51282389a4199d029e2d7769605f7503fe,0,5,FormalConjectures/ScottishBook/165.lean | Funktor/Open/P165/Main.lean | audit/audit.json | audit/audit.md | data/problems.json
+google-deepmind/formal-conjectures,main,cf95275ab9c511809aadb90ee53855a2c9054188,1,0,
+gsidoine/the-scottish-book,main,c0cc1cc9de12a153e4fc4369b97141ffde0fd55d,1,0,
+icyklop/ai-math-catalogue,main,d0fc62933eb4c3fc7fe94e363aace395774e26e1,1,0,
+lluiseriksson/airr-formal-verification-catalog,main,051f88bbf3b77c3214297d8ec2b36564ab53c882,1,0,
+luiscnoguera/Topology-Open-Problems,main,c22679508ff92dd00da621027d54d6434bc811a7,1,0,
+pmokeefe/ScottishCafe,master,aa0e3136d171f60ebd3da9b1c9dd722b771be834,1,0,
+Toolbloxindex/solved-problems,main,df0a6227cefb33c4807ce70ccdd5406a73189686,1,0,

@@ -1,0 +1,1 @@
+scottish[ _-]*(book|cafe)[^[:alnum:]]*(problem[ _-]*)?(no[.]?[ ]*)?#?165|[sS][bB][ -]?165.*(greedy|Lipschitz|Ulam)|165.{0,18}(Ulam|greedy.*[Ll]ipschitz)|Ulam.{0,20}165|greedy.{0,30}(bi-?lipschitz|lipschitz extension)|two bottles of wine
